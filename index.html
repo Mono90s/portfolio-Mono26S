@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rattanapol.D | E-Portfolio นายรัตนพล ด้วงทอง</title>
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        prompt: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        skyTint: '#e0f2fe',
+                        blueberry: {
+                            light: '#818cf8',
+                            DEFAULT: '#6366f1',
+                            deep: '#3b5998',
+                        },
+                        navyDeep: '#1e3a8a',
+                        inkDark: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Art Theme: Soft Brush / Abstract Blob Shapes */
+        .art-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.45;
+            animation: floatBlob 10s infinite ease-in-out alternate;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        /* Art Brush Underline */
+        .brush-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .brush-underline::after {
+            content: '';
+            position: absolute;
+            left: -4px;
+            right: -4px;
+            bottom: 2px;
+            height: 12px;
+            background: linear-gradient(90deg, rgba(129, 140, 248, 0.35), rgba(56, 189, 248, 0.4));
+            border-radius: 999px;
+            z-index: -1;
+            transform: rotate(-1deg);
+        }
+
+        /* Profile Art Frame */
+        .profile-frame {
+            position: relative;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: linear-gradient(135deg, #1e3a8a, #6366f1, #38bdf8);
+            padding: 8px;
+            animation: morphShape 8s ease-in-out infinite;
+            box-shadow: 0 20px 40px -15px rgba(30, 58, 138, 0.3);
+        }
+
+        @keyframes morphShape {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        .profile-frame img {
+            border-radius: inherit;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            background-color: #e0f2fe;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Art Hover Effect */
+        .art-card {
+            transition: all 0.35s ease;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+        .art-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(59, 89, 152, 0.18);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        /* Subtle Dot Pattern Background */
+        .bg-art-dots {
+            background-image: radial-gradient(rgba(59, 89, 152, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        /* Progress Bar Animation */
+        .skill-progress {
+            width: 0;
+            transition: width 1.2s ease-out;
+        }
+
+        /* Typing Cursor */
+        .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            background-color: #6366f1;
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="relative bg-art-dots selection:bg-blueberry/20 selection:text-navyDeep">
+
+    <!-- Abstract Floating Art Shapes -->
+    <div class="art-blob w-72 h-72 bg-sky-300 top-10 -left-20"></div>
+    <div class="art-blob w-96 h-96 bg-indigo-300 top-60 -right-32" style="animation-delay: -3s;"></div>
+    <div class="art-blob w-80 h-80 bg-blue-200 bottom-40 left-10" style="animation-delay: -5s;"></div>
+
+    <!-- ==================== 1. NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/70 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-navyDeep via-blueberry-deep to-blueberry flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:rotate-6 transition-transform">
+                        R
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-navyDeep">
+                        Rattanapol<span class="text-blueberry">.D</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
+                    <a href="#home" class="hover:text-blueberry transition-colors">หน้าแรก</a>
+                    <a href="#about" class="hover:text-blueberry transition-colors">เกี่ยวกับฉัน</a>
+                    <a href="#skills" class="hover:text-blueberry transition-colors">ทักษะ</a>
+                    <a href="#portfolio" class="hover:text-blueberry transition-colors">ผลงาน</a>
+                    <a href="#activities" class="hover:text-blueberry transition-colors">กิจกรรม & เกียรติบัตร</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-navyDeep to-blueberry text-white shadow-md hover:shadow-lg hover:scale-105 transition-all">
+                        ติดต่อ
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-navyDeep hover:bg-skyTint transition-colors" aria-label="เปิดเมนู">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-lg">
+            <div class="px-6 py-4 space-y-3 flex flex-col font-medium text-slate-700">
+                <a href="#home" class="mobile-link py-2 hover:text-blueberry">หน้าแรก</a>
+                <a href="#about" class="mobile-link py-2 hover:text-blueberry">เกี่ยวกับฉัน</a>
+                <a href="#skills" class="mobile-link py-2 hover:text-blueberry">ทักษะและความสามารถ</a>
+                <a href="#portfolio" class="mobile-link py-2 hover:text-blueberry">ผลงาน</a>
+                <a href="#activities" class="mobile-link py-2 hover:text-blueberry">กิจกรรม & เกียรติบัตร</a>
+                <a href="#contact" class="mobile-link mt-2 py-2.5 text-center rounded-full bg-gradient-to-r from-navyDeep to-blueberry text-white">ติดต่อ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="pt-32 pb-20 lg:pt-40 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Text Content -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal active">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-skyTint border border-blue-200 text-navyDeep text-sm font-medium shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blueberry animate-pulse"></span>
+                    นักเรียน ม.6 โรงเรียนธัญรัตน์ | รด. | สายครีเอทีฟ
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-inkDark leading-tight">
+                    สวัสดีครับ, ผม <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-navyDeep via-blueberry-deep to-blueberry brush-underline">
+                        นายรัตนพล ด้วงทอง
+                    </span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-600 font-medium h-8">
+                    <span id="typing-text"></span><span class="cursor-blink">&nbsp;</span>
+                </p>
+
+                <p class="text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    แฟ้มสะสมผลงานอิเล็กทรอนิกส์ (E-Portfolio) ที่รวบรวมความมุ่งมั่นด้านระเบียบวินัย 
+                    ความสนใจในอาชีพทหารและตำรวจ ควบคู่ไปกับความคิดสร้างสรรค์และเทคโนโลยีดิจิทัล 
+                    เพื่อก้าวสู่การศึกษาต่อ ณ <strong>วิทยาลัยเทคนิคธัญบุรี สาขาเทคโนโลยีธุรกิจดิจิทัล</strong>
+                </p>
+
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#portfolio" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-navyDeep to-blueberry text-white font-medium shadow-lg shadow-blue-900/20 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group"></i> ดูผลงานของผม
+                    </a>
+                    <a href="#contact" class="px-7 py-3.5 rounded-full bg-white text-navyDeep border-2 border-navyDeep/20 font-medium hover:border-blueberry hover:text-blueberry hover:bg-skyTint/40 transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-paper-plane"></i> ช่องทางติดต่อ
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Profile Image -->
+            <div class="lg:col-span-5 flex justify-center reveal active">
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                    <!-- Decorative Art Ring -->
+                    <div class="absolute -inset-4 border-2 border-dashed border-blueberry/30 rounded-full animate-[spin_25s_linear_infinite]"></div>
+                    
+                    <!-- Profile Photo Frame -->
+                    <!-- คำแนะนำสำหรับ GitHub Pages: นำไฟล์รูปชื่อ image_a75cb0.jpg หรือเปลี่ยนชื่อเป็น profile.jpg วางในโฟลเดอร์เดียวกับ index.html -->
+                    <div class="profile-frame w-full h-full">
+                        <img 
+                            src="image_a75cb0.jpg" 
+                            alt="นายรัตนพล ด้วงทอง"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x600/e0f2fe/1e3a8a?text=Rattanapol.D';"
+                        >
+                    </div>
+
+                    <!-- Floating Art Badge 1 -->
+                    <div class="absolute -bottom-3 -left-3 bg-white px-4 py-2.5 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-skyTint text-navyDeep flex items-center justify-center">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-xs text-slate-400">นักศึกษาวิชาทหาร</div>
+                            <div class="text-sm font-bold text-navyDeep">ชั้นปีที่ 3</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Art Badge 2 -->
+                    <div class="absolute top-6 -right-4 bg-white px-4 py-2.5 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-blueberry flex items-center justify-center">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <span class="text-sm font-bold text-navyDeep">Creative</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT ME ==================== -->
+    <section id="about" class="py-20 bg-slate-50/70 border-y border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span class="text-blueberry font-semibold tracking-wider text-sm uppercase">About Me</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-navyDeep mt-1">
+                    เกี่ยวกับฉัน & <span class="brush-underline">เป้าหมาย</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Personal Story & Goal -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <div class="bg-white rounded-3xl p-8 shadow-sm art-card">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-skyTint text-navyDeep flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navyDeep">แนะนำตัวและแรงบันดาลใจ</h3>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            สวัสดีครับ ผม <strong>นายรัตนพล ด้วงทอง</strong> ปัจจุบันกำลังศึกษาอยู่ชั้นมัธยมศึกษาปีที่ 6 
+                            <strong>โรงเรียนธัญรัตน์</strong> จังหวัดปทุมธานี ผมเป็นคนที่มีความสนใจทั้งในด้าน 
+                            <span class="text-navyDeep font-medium">ทหาร ตำรวจ</span> ซึ่งฝึกฝนให้ผมเป็นคนมีระเบียบวินัย 
+                            ตรงต่อเวลา และมีความรับผิดชอบสูง ควบคู่ไปกับความชื่นชอบใน 
+                            <span class="text-blueberry font-medium">งานสร้างสรรค์ ศิลปะ และเทคโนโลยี</span>
+                        </p>
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-skyTint/80 to-indigo-50 border border-indigo-100">
+                            <h4 class="font-bold text-navyDeep flex items-center gap-2 mb-1">
+                                <i class="fa-solid fa-bullseye text-blueberry"></i> เป้าหมายในอนาคต
+                            </h4>
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                มุ่งมั่นเข้าศึกษาต่อที่ <strong>วิทยาลัยเทคนิคธัญบุรี สาขาเทคโนโลยีธุรกิจดิจิทัล</strong> 
+                                เพื่อนำทักษะด้านการออกแบบ สื่อดิจิทัล และเทคโนโลยีสมัยใหม่ไปต่อยอดในการทำงานจริงได้อย่างมีประสิทธิภาพ
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Info Chips -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center">
+                            <i class="fa-solid fa-school text-blueberry text-xl mb-1"></i>
+                            <div class="text-xs text-slate-400">สถานศึกษา</div>
+                            <div class="font-semibold text-navyDeep text-sm">รร.ธัญรัตน์</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center">
+                            <i class="fa-solid fa-graduation-cap text-blueberry-deep text-xl mb-1"></i>
+                            <div class="text-xs text-slate-400">ระดับชั้น</div>
+                            <div class="font-semibold text-navyDeep text-sm">มัธยมศึกษาปีที่ 6</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center col-span-2 sm:col-span-1">
+                            <i class="fa-solid fa-location-dot text-sky-500 text-xl mb-1"></i>
+                            <div class="text-xs text-slate-400">ที่อยู่</div>
+                            <div class="font-semibold text-navyDeep text-sm">ธัญบุรี, ปทุมธานี</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Timeline -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="bg-white rounded-3xl p-8 shadow-sm art-card">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-blueberry flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-timeline"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navyDeep">ประวัติการศึกษา</h3>
+                        </div>
+
+                        <div class="relative border-l-2 border-indigo-200 ml-4 space-y-8">
+                            <!-- High School -->
+                            <div class="relative pl-8">
+                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blueberry ring-4 ring-indigo-100"></span>
+                                <span class="inline-block px-3 py-0.5 rounded-full bg-skyTint text-navyDeep text-xs font-semibold mb-1">
+                                    2567 - ปัจจุบัน
+                                </span>
+                                <h4 class="text-lg font-bold text-navyDeep">มัธยมศึกษาตอนปลาย (ม.4 - ม.6)</h4>
+                                <p class="text-blueberry-deep font-medium text-sm">โรงเรียนธัญรัตน์ จ.ปทุมธานี</p>
+                                <p class="text-slate-500 text-sm mt-1">
+                                    เข้าร่วมกิจกรรมนักศึกษาวิชาทหาร (รด.) ชั้นปีที่ 1-3 และพัฒนาทักษะด้านกราฟิกและสื่อดิจิทัล
+                                </p>
+                            </div>
+
+                            <!-- Junior High -->
+                            <div class="relative pl-8">
+                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blueberry-deep ring-4 ring-blue-100"></span>
+                                <span class="inline-block px-3 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold mb-1">
+                                    2564 - 2566
+                                </span>
+                                <h4 class="text-lg font-bold text-navyDeep">มัธยมศึกษาตอนต้น (ม.1 - ม.3)</h4>
+                                <p class="text-slate-600 font-medium text-sm">โรงเรียนธัญรัตน์ จ.ปทุมธานี</p>
+                                <p class="text-slate-500 text-sm mt-1">
+                                    เริ่มต้นสนใจงานศิลปะ การออกแบบ และคอมพิวเตอร์พื้นฐาน
+                                </p>
+                            </div>
+
+                            <!-- Primary School -->
+                            <div class="relative pl-8">
+                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-sky-100"></span>
+                                <span class="inline-block px-3 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold mb-1">
+                                    สำเร็จการศึกษา 2563
+                                </span>
+                                <h4 class="text-lg font-bold text-navyDeep">ระดับประถมศึกษา (ป.1 - ป.6)</h4>
+                                <p class="text-slate-600 font-medium text-sm">โรงเรียนในเขตอำเภอธัญบุรี จ.ปทุมธานี</p>
+                                <p class="text-slate-500 text-sm mt-1">
+                                    สร้างพื้นฐานการเรียน กิจกรรม และความมีวินัยในตนเอง
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SKILLS ==================== -->
+    <section id="skills" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 reveal">
+            <span class="text-blueberry font-semibold tracking-wider text-sm uppercase">My Skills</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-navyDeep mt-1">
+                ทักษะและ<span class="brush-underline">ความสามารถ</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Skill Category 1 -->
+            <div class="bg-white rounded-3xl p-7 shadow-sm art-card reveal">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navyDeep to-blueberry-deep text-white flex items-center justify-center text-2xl mb-5 shadow-md">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navyDeep mb-2">ระเบียบวินัย & ภาวะผู้นำ</h3>
+                <p class="text-sm text-slate-500 mb-6">พื้นฐานจากการฝึกนักศึกษาวิชาทหาร (รด.) และการทำงานร่วมกับผู้อื่น</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>ระเบียบวินัย & ตรงต่อเวลา</span>
+                            <span class="text-navyDeep">95%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-navyDeep to-blueberry-deep" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>การทำงานเป็นทีม</span>
+                            <span class="text-navyDeep">90%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-navyDeep to-blueberry-deep" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>การแก้ปัญหาเฉพาะหน้า</span>
+                            <span class="text-navyDeep">85%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-navyDeep to-blueberry-deep" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Category 2 -->
+            <div class="bg-white rounded-3xl p-7 shadow-sm art-card reveal" style="transition-delay: 100ms;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blueberry to-indigo-400 text-white flex items-center justify-center text-2xl mb-5 shadow-md">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navyDeep mb-2">เทคโนโลยีธุรกิจดิจิทัล & กราฟิก</h3>
+                <p class="text-sm text-slate-500 mb-6">เครื่องมือสมัยใหม่สำหรับการออกแบบสื่อและการพัฒนาเว็บไซต์เบื้องต้น</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>Canva / ออกแบบโปสเตอร์</span>
+                            <span class="text-blueberry">92%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-blueberry to-sky-400" data-width="92%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>Microsoft Office / เอกสาร</span>
+                            <span class="text-blueberry">88%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-blueberry to-sky-400" data-width="88%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>HTML / CSS / GitHub Pages</span>
+                            <span class="text-blueberry">75%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-blueberry to-sky-400" data-width="75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Category 3 -->
+            <div class="bg-white rounded-3xl p-7 shadow-sm art-card reveal" style="transition-delay: 200ms;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blueberry-deep text-white flex items-center justify-center text-2xl mb-5 shadow-md">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navyDeep mb-2">ตัดต่อ & สื่อสร้างสรรค์</h3>
+                <p class="text-sm text-slate-500 mb-6">การเล่าเรื่องผ่านภาพนิ่ง วิดีโอ และมุมมองศิลปะ</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>CapCut / ตัดต่อวิดีโอสั้น</span>
+                            <span class="text-sky-600">88%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" data-width="88%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>การถ่ายภาพ & จัดองค์ประกอบ</span>
+                            <span class="text-sky-600">82%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" data-width="82%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1">
+                            <span>ความคิดสร้างสรรค์ (Art)</span>
+                            <span class="text-sky-600">90%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="skill-progress h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" data-width="90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PORTFOLIO / PROJECTS ==================== -->
+    <section id="portfolio" class="py-20 bg-slate-50/70 border-y border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span class="text-blueberry font-semibold tracking-wider text-sm uppercase">My Portfolio</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-navyDeep mt-1">
+                    ผลงาน<span class="brush-underline">สร้างสรรค์</span>
+                </h2>
+                <p class="text-slate-500 mt-3 max-w-2xl mx-auto">
+                    รวบรวมผลงานสมมุติและชิ้นงานตัวอย่างที่ผสมผสานด้านศิลปะ เทคโนโลยีดิจิทัล และกิจกรรมในรั้วโรงเรียน
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm art-card flex flex-col reveal">
+                    <div class="relative h-52 overflow-hidden bg-skyTint">
+                        <img 
+                            src="https://placehold.co/600x400/1e3a8a/e0f2fe?text=ROTC+Poster+Design" 
+                            alt="โปสเตอร์ประชาสัมพันธ์กิจกรรม รด." 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-navyDeep text-xs font-semibold shadow-sm">
+                            Graphic Design
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-navyDeep mb-2">โปสเตอร์ประชาสัมพันธ์กิจกรรม รด.</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">
+                            ออกแบบโปสเตอร์เชิญชวนนักเรียนสมัครเรียนนักศึกษาวิชาทหาร โรงเรียนธัญรัตน์ เน้นโทนสีเข้มและจัดวางตัวอักษรที่อ่านง่าย ทรงพลัง
+                        </p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-navyDeep text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-blueberry transition-colors">
+                            <i class="fa-brands fa-github text-base"></i> เปิดดูบน GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm art-card flex flex-col reveal" style="transition-delay: 80ms;">
+                    <div class="relative h-52 overflow-hidden bg-indigo-50">
+                        <img 
+                            src="https://placehold.co/600x400/6366f1/ffffff?text=School+Website+UI" 
+                            alt="เว็บไซต์แนะนำโรงเรียน" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-blueberry text-xs font-semibold shadow-sm">
+                            Web Design
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-navyDeep mb-2">เว็บไซต์แนะนำโรงเรียนธัญรัตน์ (Demo)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">
+                            โปรเจกต์เว็บไซต์จำลองด้วย HTML, CSS และ JavaScript แสดงข้อมูลข่าวสาร แผนกการเรียน และบรรยากาศภายในโรงเรียน
+                        </p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-navyDeep text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-blueberry transition-colors">
+                            <i class="fa-brands fa-github text-base"></i> เปิดดูบน GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm art-card flex flex-col reveal" style="transition-delay: 160ms;">
+                    <div class="relative h-52 overflow-hidden bg-sky-100">
+                        <img 
+                            src="https://placehold.co/600x400/3b5998/ffffff?text=Digital+Learning+Kit" 
+                            alt="ชุดกราฟิกสื่อการเรียนรู้" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-blueberry-deep text-xs font-semibold shadow-sm">
+                            Infographic
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-navyDeep mb-2">ชุดอินโฟกราฟิกสื่อการเรียนรู้</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">
+                            สรุปบทเรียนวิชาเทคโนโลยีและธุรกิจดิจิทัลในรูปแบบอินโฟกราฟิกสีฟ้า-บลูเบอร์รี่ ช่วยให้เพื่อนๆ จดจำเนื้อหาได้ง่ายขึ้น
+                        </p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-navyDeep text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-blueberry transition-colors">
+                            <i class="fa-brands fa-github text-base"></i> เปิดดูบน GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm art-card flex flex-col reveal">
+                    <div class="relative h-52 overflow-hidden bg-blue-50">
+                        <img 
+                            src="https://placehold.co/600x400/0284c7/ffffff?text=Creative+Short+Video" 
+                            alt="วิดีโอสั้นสร้างสรรค์" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-sky-600 text-xs font-semibold shadow-sm">
+                            Video Editing
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-navyDeep mb-2">วิดีโอสั้นรณรงค์วินัยจราจร</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">
+                            ตัดต่อวิดีโอสั้นความยาว 60 วินาที เพื่อรณรงค์ความปลอดภัยบนท้องถนนและปลูกฝังวินัยจราจรสำหรับเยาวชน
+                        </p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-navyDeep text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-blueberry transition-colors">
+                            <i class="fa-brands fa-github text-base"></i> เปิดดูบน GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 5 -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm art-card flex flex-col reveal" style="transition-delay: 80ms;">
+                    <div class="relative h-52 overflow-hidden bg-indigo-100">
+                        <img 
+                            src="https://placehold.co/600x400/4338ca/e0e7ff?text=Digital+Art+Theme" 
+                            alt="งานศิลปะดิจิทัลโทนบลูเบอร์รี่" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-indigo-700 text-xs font-semibold shadow-sm">
+                            Digital Art
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-navyDeep mb-2">คอลเลกชันภาพวาดดิจิทัล Art Theme</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">
+                            ชุดภาพประกอบสไตล์ Abstract และ Minimal โทนสีฟ้า-น้ำเงิน-บลูเบอร์รี่ สำหรับใช้เป็นพื้นหลังงานนำเสนอ
+                        </p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-navyDeep text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-blueberry transition-colors">
+                            <i class="fa-brands fa-github text-base"></i> เปิดดูบน GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 6 -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm art-card flex flex-col reveal" style="transition-delay: 160ms;">
+                    <div class="relative h-52 overflow-hidden bg-sky-50">
+                        <img 
+                            src="https://placehold.co/600x400/1e40af/dbeafe?text=E-Portfolio+V1" 
+                            alt="เว็บไซต์ E-Portfolio" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-navyDeep text-xs font-semibold shadow-sm">
+                            GitHub Pages
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-navyDeep mb-2">E-Portfolio ส่วนตัว (GitHub Pages)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">
+                            เว็บไซต์แนะนำตัวและรวมผลงานที่พัฒนาขึ้นเอง พร้อมเผยแพร่บน GitHub Pages เพื่อให้สามารถเข้าถึงได้จากทุกอุปกรณ์
+                        </p>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-navyDeep text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-blueberry transition-colors">
+                            <i class="fa-brands fa-github text-base"></i> เปิดดูบน GitHub
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ACTIVITIES & CERTIFICATES ==================== -->
+    <section id="activities" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 reveal">
+            <span class="text-blueberry font-semibold tracking-wider text-sm uppercase">Activities & Certificates</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-navyDeep mt-1">
+                กิจกรรมและ<span class="brush-underline">เกียรติบัตร</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Activity 1 -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm art-card reveal border-t-4 border-t-navyDeep">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-skyTint text-navyDeep flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-person-military-rifle"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">2568 - 2569</span>
+                </div>
+                <h3 class="text-lg font-bold text-navyDeep mb-2">การฝึกนักศึกษาวิชาทหาร (รด.) ชั้นปีที่ 3</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    ผ่านการฝึกภาคทฤษฎีและภาคปฏิบัติ ฝึกฝนความอดทน ระเบียบวินัย และจิตสำนึกในการรับใช้สังคมและประเทศชาติ
+                </p>
+            </div>
+
+            <!-- Activity 2 -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm art-card reveal border-t-4 border-t-blueberry" style="transition-delay: 100ms;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-blueberry flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">เกียรติบัตร</span>
+                </div>
+                <h3 class="text-lg font-bold text-navyDeep mb-2">การแข่งขันออกแบบกราฟิกและสื่อดิจิทัล</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    ได้รับเกียรติบัตรเข้าร่วมการแข่งขันทักษะการออกแบบโปสเตอร์และอินโฟกราฟิก ระดับมัธยมศึกษาตอนปลาย (ผลงานสมมุติ)
+                </p>
+            </div>
+
+            <!-- Activity 3 -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm art-card reveal border-t-4 border-t-sky-500" style="transition-delay: 200ms;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">จิตอาสา</span>
+                </div>
+                <h3 class="text-lg font-bold text-navyDeep mb-2">กิจกรรมจิตอาสาโรงเรียนธัญรัตน์</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    ร่วมเป็นทีมงานช่วยเหลือจัดสถานที่ ดูแลความเรียบร้อย และจัดทำสื่อประชาสัมพันธ์ในงานกิจกรรมสำคัญของโรงเรียน
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT ==================== -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-navyDeep via-blueberry-deep to-indigo-900 text-white relative overflow-hidden">
+        <!-- Decorative Circle -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/5 blur-2xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sky-400/10 blur-2xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-14 reveal">
+                <span class="text-sky-300 font-semibold tracking-wider text-sm uppercase">Contact Me</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-1">ช่องทางติดต่อ</h2>
+                <p class="text-blue-100 mt-2">ยินดีพูดคุย แลกเปลี่ยนความรู้ หรือสอบถามข้อมูลเพิ่มเติมครับ</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-5 reveal">
+                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="w-12 h-12 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-blue-200">อีเมล (จำลอง)</div>
+                            <div class="font-medium">rattanapol.d@example.com</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-400/20 text-indigo-200 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-blue-200">โทรศัพท์ (จำลอง)</div>
+                            <div class="font-medium">08X-XXX-XXXX</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="w-12 h-12 rounded-xl bg-blue-400/20 text-blue-200 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-blue-200">ที่อยู่</div>
+                            <div class="font-medium">อำเภอธัญบุรี จังหวัดปทุมธานี</div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-2">
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-white/10 hover:bg-white hover:text-navyDeep flex items-center justify-center text-xl transition-all" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-white/10 hover:bg-white hover:text-navyDeep flex items-center justify-center text-xl transition-all" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Simulated Contact Form -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="contact-form" class="bg-white rounded-3xl p-8 text-slate-800 shadow-2xl space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-navyDeep mb-1.5">ชื่อ-นามสกุล</label>
+                                <input type="text" id="name" required placeholder="กรอกชื่อของคุณ" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blueberry/40 focus:border-blueberry transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-navyDeep mb-1.5">อีเมล</label>
+                                <input type="email" id="email" required placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blueberry/40 focus:border-blueberry transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-navyDeep mb-1.5">ข้อความ</label>
+                            <textarea id="message" rows="4" required placeholder="พิมพ์ข้อความที่ต้องการติดต่อ..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blueberry/40 focus:border-blueberry transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-navyDeep to-blueberry text-white font-semibold shadow-lg hover:shadow-xl hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i> ส่งข้อความ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-inkDark text-slate-400 py-8 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 <span class="text-white font-medium">Rattanapol Duangthong</span> | E-Portfolio โรงเรียนธัญรัตน์</p>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification Box (No native alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-white border-l-4 border-blueberry shadow-2xl rounded-2xl px-5 py-4 flex items-center gap-3 max-w-sm">
+            <div class="w-9 h-9 rounded-full bg-indigo-100 text-blueberry flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-navyDeep text-sm">ส่งข้อความสำเร็จ!</h4>
+                <p id="toast-msg" class="text-slate-600 text-xs">ขอบคุณที่ติดต่อครับ นี่คือฟอร์มจำลองสำหรับ GitHub Pages</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Hamburger Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+
+        // 2. Typing Effect in Hero Section
+        const phrases = [
+            "มุ่งมั่นสู่วิทยาลัยเทคนิคธัญบุรี",
+            "สาขาเทคโนโลยีธุรกิจดิจิทัล",
+            "สนใจด้านทหาร ตำรวจ และงานสร้างสรรค์"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeLoop() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                speed = 1800; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 400;
+            }
+
+            setTimeout(typeLoop, speed);
+        }
+        document.addEventListener('DOMContentLoaded', typeLoop);
+
+        // 3. Scroll Reveal & Skill Progress Bar Animation
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Animate skill bars inside the revealed section
+                    const bars = entry.target.querySelectorAll('.skill-progress');
+                    bars.forEach(bar => {
+                        const targetWidth = bar.getAttribute('data-width');
+                        bar.style.width = targetWidth;
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 4. Simulated Contact Form Submission with Custom Toast
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const userName = document.getElementById('name').value.trim();
+            toastMsg.textContent = `ขอบคุณคุณ ${userName} สำหรับข้อความครับ (ระบบจำลอง)`;
+            
+            // Show toast
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            // Reset form
+            contactForm.reset();
+
+            // Hide toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
